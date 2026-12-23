@@ -1,9 +1,9 @@
 // ===== Photo data =====
 const photos = [
-  { id: "./jxx.jpeg", height: 450, title: "Night Ride", category: "Street", description: "A quiet night ride through the city." },
-  { id: "./my-photo.png", height: 800, title: "Portrait", category: "People", description: "A personal portrait." },
+  { id: "./assets/images/jxx.jpeg", height: 450, title: "Night Ride", category: "Street", description: "A quiet night ride through the city." },
+  { id: "./assets/images/my-photo.png", height: 800, title: "Portrait", category: "People", description: "A personal portrait." },
   {
-    id: "./official-images/us-president-trump.jpg",
+    id: "./assets/images/official-images/us-president-trump.jpg",
     height: 1440,
     title: "U.S. President Donald J. Trump",
     category: "Public Officials",
@@ -16,7 +16,7 @@ const photos = [
     }
   },
   {
-    id: "./official-images/india-pm-modi.jpg",
+    id: "./assets/images/official-images/india-pm-modi.jpg",
     height: 400,
     title: "India Prime Minister Narendra Modi",
     category: "Public Officials",
@@ -29,7 +29,7 @@ const photos = [
     }
   },
   {
-    id: "./official-images/russia-president-putin.png",
+    id: "./assets/images/official-images/russia-president-putin.png",
     height: 1217,
     title: "Russia President Vladimir Putin",
     category: "Public Officials",
@@ -42,7 +42,7 @@ const photos = [
     }
   },
   {
-    id: "./official-images/eu-leadership.jpg",
+    id: "./assets/images/official-images/eu-leadership.jpg",
     height: 854,
     title: "European Union Leadership",
     category: "Public Officials",
@@ -55,7 +55,7 @@ const photos = [
     }
   },
   {
-    id: "./official-images/australia-pm-albanese.jpg",
+    id: "./assets/images/official-images/australia-pm-albanese.jpg",
     height: 640,
     title: "Australia Prime Minister Anthony Albanese",
     category: "Public Officials",
@@ -68,7 +68,7 @@ const photos = [
     }
   },
   {
-    id: "./ceo-images/google-sundar-pichai.jpg",
+    id: "./assets/images/ceo-images/google-sundar-pichai.jpg",
     height: 411,
     title: "Google CEO Sundar Pichai",
     category: "Tech CEOs",
@@ -81,7 +81,7 @@ const photos = [
     }
   },
   {
-    id: "./ceo-images/nvidia-jensen-huang.jpg",
+    id: "./assets/images/ceo-images/nvidia-jensen-huang.jpg",
     height: 640,
     title: "NVIDIA CEO Jensen Huang",
     category: "Tech CEOs",
@@ -94,7 +94,7 @@ const photos = [
     }
   },
   {
-    id: "./ceo-images/anthropic-dario-amodei.jpg",
+    id: "./assets/images/ceo-images/anthropic-dario-amodei.jpg",
     height: 640,
     title: "Anthropic CEO Dario Amodei",
     category: "Tech CEOs",
@@ -107,7 +107,7 @@ const photos = [
     }
   },
   {
-    id: "./ceo-images/x-elon-musk.jpg",
+    id: "./assets/images/ceo-images/x-elon-musk.jpg",
     height: 1280,
     title: "X owner Elon Musk",
     category: "Tech CEOs",
@@ -120,7 +120,7 @@ const photos = [
     }
   },
   {
-    id: "./suv-images/toyota-land-cruiser-250.jpg",
+    id: "./assets/images/suv-images/toyota-land-cruiser-250.jpg",
     height: 599,
     title: "Toyota Land Cruiser 250",
     category: "Classic SUVs",
@@ -133,7 +133,7 @@ const photos = [
     }
   },
   {
-    id: "./suv-images/range-rover-l460.jpg",
+    id: "./assets/images/suv-images/range-rover-l460.jpg",
     height: 640,
     title: "Range Rover L460",
     category: "Classic SUVs",
@@ -146,7 +146,7 @@ const photos = [
     }
   },
   {
-    id: "./suv-images/mercedes-g-class.jpg",
+    id: "./assets/images/suv-images/mercedes-g-class.jpg",
     height: 640,
     title: "Mercedes-Benz G-Class",
     category: "Classic SUVs",
@@ -159,7 +159,7 @@ const photos = [
     }
   },
   {
-    id: "./suv-images/jeep-wrangler.jpg",
+    id: "./assets/images/suv-images/jeep-wrangler.jpg",
     height: 624,
     title: "Jeep Wrangler",
     category: "Classic SUVs",
@@ -194,11 +194,11 @@ let favourites = [];
 try {
   const saved = JSON.parse(localStorage.getItem("frameFavourites"));
   if (Array.isArray(saved)) favourites = saved;
-} catch (error) { /* storage blocked or damaged: start empty */ }
+} catch { /* storage blocked or damaged: start empty */ }
 
 function toggleFavourite(photo, button) {
   favourites = favourites.includes(photo.id) ? favourites.filter((id) => id !== photo.id) : [...favourites, photo.id];
-  try { localStorage.setItem("frameFavourites", JSON.stringify(favourites)); } catch (error) { /* keep in memory */ }
+  try { localStorage.setItem("frameFavourites", JSON.stringify(favourites)); } catch { /* keep in memory */ }
   paintHeart(photo, button);
   if (category === "Favourites") filterPhotos();
 }
